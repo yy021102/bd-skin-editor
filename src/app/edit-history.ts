@@ -1,4 +1,5 @@
 import { isSoundPath } from "../sound-paths"
+import { scheduleBrowserDraft } from "../browser-draft"
 import { canvasWrap, mode, theme, resourceSearch, dirty, undoButton, redoButton, sourceName, documentName, shareDocumentStatus } from "./dom"
 import { appState } from "./state"
 import { ask } from "./ask"
@@ -83,6 +84,7 @@ export async function prepareDocumentReplacement(intent: "open" | "leave" = "lea
 }
 
 export function updateDirty(): void {
+  scheduleBrowserDraft()
   const unsaved = hasUnsavedChanges()
   const workspace = Boolean(appState.sourceWorkspacePath)
   const saveStatus = workspace
@@ -94,6 +96,7 @@ export function updateDirty(): void {
 }
 
 export function updateHistoryButtons(): void {
+  scheduleBrowserDraft()
   undoButton.disabled = appState.undoStack.length === 0
   redoButton.disabled = appState.redoStack.length === 0
 }

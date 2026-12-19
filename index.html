@@ -8,7 +8,12 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; connect-src 'self' ipc: http://ipc.localhost https://api.github.com https://*.openai.com https://*.anthropic.com; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'"
     />
-    <link rel="icon" type="image/png" href="./src-tauri/icons/64x64.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="./pwa/icon-192.png" />
+    <link rel="apple-touch-icon" href="./pwa/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="BD皮肤" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <title>键设 KeySkin v2.10.176</title>
     <!-- 预连接优化 -->
     <link rel="dns-prefetch" href="https://api.github.com" />

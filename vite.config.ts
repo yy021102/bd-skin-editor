@@ -2,10 +2,11 @@ import compression from "@polka/compression"
 import { defineConfig } from "vite"
 import { realpathSync } from "node:fs"
 import { fileURLToPath } from "node:url"
+import { pwaPlugin } from "./scripts/pwa-plugin"
 
 export default defineConfig({
   base: "./",
-  plugins: [{
+  plugins: [pwaPlugin(), {
     name: "compress-dev-responses",
     configureServer(server) { server.middlewares.use(compression({ level: 1 })) },
   }],

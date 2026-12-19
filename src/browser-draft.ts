@@ -115,6 +115,12 @@ export async function initializeBrowserDraft(): Promise<void> {
     ready = true
   }
   document.addEventListener("visibilitychange", () => { if (document.hidden) flushDraft() })
+  // Opening, renaming and exporting a document also change draft metadata.
+  const observer = new MutationObserver(scheduleBrowserDraft)
+  for (const selector of ["#document-name", "#share-document-status"]) {
+    const element = document.querySelector(selector)
+    if (element) observer.observe(element, { childList: true, characterData: true, subtree: true })
+  }
   window.addEventListener("pagehide", flushDraft)
   document.addEventListener("pointerup", () => { void navigator.storage?.persist?.().catch(() => false) }, { once: true })
   scheduleBrowserDraft()

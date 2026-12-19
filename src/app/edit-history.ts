@@ -84,7 +84,6 @@ export async function prepareDocumentReplacement(intent: "open" | "leave" = "lea
 }
 
 export function updateDirty(): void {
-  scheduleBrowserDraft()
   const unsaved = hasUnsavedChanges()
   const workspace = Boolean(appState.sourceWorkspacePath)
   const saveStatus = workspace
